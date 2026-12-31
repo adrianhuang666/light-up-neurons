@@ -1,0 +1,757 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>点亮神经元 · 神经科学术语</title>
+<meta name="claude:search" content="A daily vocabulary game for neuroanatomy and neurophysiology terms in English and Chinese. Each day brings about ten new terms with flashcards, matching, multiple choice and spelling, plus spaced review of earlier words and a retry round for mistakes. Progress lights up the spines of a Golgi-stained neuron drawing, one dendrite per chapter. Similar to a flashcard or spaced-repetition app.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=ZCOOL+KuaiLe&display=swap" rel="stylesheet">
+<style>
+/* 高尔基染色：琥珀色底，黑色神经元，伊红粉只给重点 */
+:root{color-scheme:light dark;
+--bg:light-dark(#efb64a,#1b1307);--paper:light-dark(#fff7e3,#2a1e0e);--ink:light-dark(#1e1407,#fbeccb);--soft:light-dark(#6b5330,#cdb489);
+--stain:light-dark(#1e1407,#efb64a);--pink:light-dark(#c92f63,#ff7aa5);--faint:light-dark(rgb(30 20 7/.2),rgb(239 182 74/.22));
+--ok:light-dark(#0d7349,#5fd6a0);--okbg:light-dark(#dff4e8,#123526);--no:light-dark(#b3202a,#ff8a8a);--nobg:light-dark(#fde3e3,#3d1616);
+--line:light-dark(#e2c48a,#4a3818);--deep:light-dark(#d99a26,#120c04);
+--fun:"ZCOOL KuaiLe","PingFang SC","Noto Sans SC",sans-serif}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+html,body{margin:0;background:var(--bg)}
+body{color:var(--ink);font:16px/1.55 -apple-system,"PingFang SC","Noto Sans SC","Microsoft YaHei",system-ui,sans-serif;overflow-x:clip;min-height:100dvh;-webkit-tap-highlight-color:transparent}
+h1,h2,h3,p{margin:0}
+h1,h2,h3{font-family:var(--fun);font-weight:400;line-height:1.1}
+button{font:inherit;color:inherit;cursor:pointer;border:0;background:none;padding:0;touch-action:manipulation}
+button:focus-visible,input:focus-visible{outline:3px solid var(--pink);outline-offset:2px}
+main{max-width:760px;margin:auto;padding:0 16px 48px}
+.btn{min-height:50px;padding:0 22px;border-radius:14px;background:var(--stain);color:var(--paper);font-weight:700;font-size:17px;box-shadow:0 4px 0 var(--deep)}
+.btn:active{transform:translateY(3px);box-shadow:0 1px 0 var(--deep)}
+.btn.alt{background:var(--paper);color:var(--ink);box-shadow:0 4px 0 var(--line)}
+.btn.pink{background:var(--pink);color:#fff}
+.btn:disabled{opacity:.45;cursor:default;transform:none}
+.row{display:flex;flex-wrap:wrap;gap:10px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+
+/* 首页 */
+.top{display:flex;align-items:center;gap:10px;padding:18px 0 4px}
+.top h1{font-size:clamp(32px,9vw,48px);flex:1}
+.top p{flex-basis:100%;color:var(--soft);font-size:15px}
+.icon{width:44px;height:44px;border-radius:50%;display:grid;place-items:center;background:var(--paper);color:var(--ink)}
+.icon svg{width:22px;height:22px}
+#neuron{display:block;width:100%;max-height:46vh;margin:2px 0 0}
+#neuron .lab{font:700 12px system-ui,sans-serif;fill:var(--paper)}
+#neuron .tip{cursor:pointer}
+.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:6px}
+.stats div{background:var(--paper);border-radius:14px;padding:8px 12px;color:var(--soft);font-size:13.5px}
+.stats b{display:block;font:400 28px/1.1 var(--fun);color:var(--ink)}
+.today{margin-top:12px;background:var(--paper);border-radius:18px;padding:16px;display:grid;gap:12px}
+.today h2{font-size:24px}
+.today p{color:var(--soft)}
+.today .btn{width:100%}
+.sec{margin-top:22px}
+.sec>h2{font-size:22px;margin-bottom:8px}
+.chs{display:grid;gap:6px}
+.ch{display:grid;grid-template-columns:36px minmax(0,1fr) auto;align-items:center;gap:10px;background:var(--paper);border-radius:12px;padding:9px 12px;text-align:left;border:2px solid transparent;width:100%}
+.ch.on{border-color:var(--pink)}
+.ch i{font:normal 400 20px var(--fun);width:36px;height:36px;border-radius:50%;display:grid;place-items:center;background:var(--stain);color:var(--paper)}
+.ch strong{display:block;font-weight:600;font-size:15px;line-height:1.3}
+.ch small{display:block;color:var(--soft);font-size:13px;line-height:1.3}
+.ch em{font-style:normal;color:var(--soft);font-size:13px;text-align:right;white-space:nowrap}
+.bar{height:6px;border-radius:3px;background:var(--faint);margin-top:6px;overflow:hidden;display:flex}
+.bar span{background:var(--stain)}.bar span.m{background:var(--pink)}
+.auto{font-size:14px;color:var(--soft);margin:0 0 8px}
+.auto button{text-decoration:underline;text-underline-offset:3px;color:var(--ink);min-height:36px}
+.set{display:grid;gap:10px;background:var(--paper);border-radius:14px;padding:12px 14px}
+.set>div{display:flex;flex-wrap:wrap;align-items:center;gap:8px}
+.set label{flex:1 1 8em;font-size:15px}
+.seg{display:flex;gap:4px;background:var(--faint);border-radius:10px;padding:3px}
+.seg button{min-height:38px;min-width:46px;padding:0 10px;border-radius:8px;font-weight:600}
+.seg button.on{background:var(--stain);color:var(--paper)}
+.foot{margin-top:18px;color:var(--soft);font-size:13.5px}
+
+/* 练习 */
+#play{min-height:100dvh;display:flex;flex-direction:column;padding-bottom:170px}
+.pbar{display:flex;align-items:center;gap:10px;padding:14px 0 10px}
+.axon{flex:1;position:relative;height:16px;border-radius:8px;background:var(--faint);overflow:hidden}
+.axon .fill{position:absolute;inset:0 auto 0 0;background:var(--stain);border-radius:8px;transition:width .35s}
+.axon .fill::after{content:"";position:absolute;right:-2px;top:-3px;width:22px;height:22px;border-radius:50%;background:var(--pink);box-shadow:0 0 12px var(--pink)}
+.axon .nodes{position:absolute;inset:0;background:repeating-linear-gradient(90deg,transparent 0 calc(10% - 3px),var(--bg) calc(10% - 3px) 10%)}
+.combo{font:400 18px var(--fun);min-width:3.4em;text-align:right;color:var(--ink)}
+.combo.hot{color:var(--pink)}
+.tag{display:inline-block;font-size:13.5px;font-weight:600;background:var(--paper);color:var(--soft);border-radius:999px;padding:3px 12px;margin:6px 0 12px}
+.tag.re{background:var(--pink);color:#fff}
+.q{background:var(--paper);border-radius:20px;padding:22px 18px;box-shadow:0 5px 0 var(--deep)}
+.q .ask{color:var(--soft);font-size:14.5px;margin-bottom:8px}
+.big{display:flex;align-items:flex-start;gap:10px}
+.big h2{flex:1;font-family:inherit;font-weight:800;font-size:clamp(25px,7vw,36px);line-height:1.2;overflow-wrap:anywhere}
+.big h2.zh{font-weight:700}
+.say{flex:none;width:44px;height:44px;border-radius:50%;background:var(--faint);display:grid;place-items:center}
+.say svg{width:22px;height:22px}
+.q .zh2{font-size:22px;font-weight:700;margin-top:10px}
+.q .note{color:var(--soft);margin-top:8px;font-size:15px}
+.opts{display:grid;gap:10px;margin-top:16px}
+.opt{display:flex;gap:12px;align-items:center;text-align:left;min-height:56px;padding:10px 14px;border-radius:14px;background:var(--paper);border:2px solid var(--line);font-size:17px;font-weight:600;line-height:1.3;box-shadow:0 3px 0 var(--line)}
+.opt kbd{flex:none;font:600 13px system-ui;width:24px;height:24px;border-radius:6px;display:grid;place-items:center;background:var(--faint);color:var(--soft)}
+.opt.ok{background:var(--okbg);border-color:var(--ok);box-shadow:0 3px 0 var(--ok)}
+.opt.no{background:var(--nobg);border-color:var(--no);box-shadow:0 3px 0 var(--no)}
+.opt:disabled{cursor:default}
+.match{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px;margin-top:16px}
+.match div{display:grid;gap:10px;align-content:start}
+.match .opt{justify-content:center;text-align:center;font-size:15.5px;min-height:62px;padding:8px 10px}
+.opt.sel{border-color:var(--pink);box-shadow:0 3px 0 var(--pink)}
+.opt.gone{opacity:.28;box-shadow:none}
+.shake{animation:shake .35s}
+@keyframes shake{25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
+.spell input{width:100%;font-size:20px;min-height:54px;padding:0 14px;border-radius:12px;border:2px solid var(--line);background:var(--bg);color:var(--ink);margin-top:16px;font-weight:600}
+.spell input.no{border-color:var(--no)}
+.hint{font:600 17px ui-monospace,Menlo,Consolas,monospace;letter-spacing:.12em;color:var(--soft);margin-top:10px;overflow-wrap:anywhere}
+.spell .row{margin-top:14px}
+.spell .row .btn{flex:1}
+.copy{margin-top:10px;font-size:15px;color:var(--no);font-weight:600}
+.copy b{color:var(--ink)}
+.fb{position:fixed;left:0;right:0;bottom:0;z-index:5;background:var(--paper);border-top:4px solid var(--stain);padding:14px 16px calc(14px + env(safe-area-inset-bottom));transform:translateY(110%);transition:transform .22s}
+.fb.show{transform:none}
+.fb>div{max-width:728px;margin:auto;display:grid;gap:8px}
+.fb h3{font-size:24px}
+.fb.ok{border-color:var(--ok)}.fb.ok h3{color:var(--ok)}
+.fb.no{border-color:var(--no)}.fb.no h3{color:var(--no)}
+.fb p{font-size:15.5px}
+.fb p b{font-size:17px}
+.fb small{color:var(--soft);font-size:14px}
+.fb .btn{width:100%}
+.flash{text-align:left}
+.flash .chn{color:var(--soft);font-size:14px;margin-top:14px;padding-top:10px;border-top:1px dashed var(--line)}
+
+/* 完成 */
+#done{padding-top:28px;text-align:center}
+#done svg{width:min(260px,70vw);display:block;margin:8px auto}
+#done h1{font-size:clamp(32px,9vw,46px)}
+#done .stats{margin:16px 0}
+#done .row{justify-content:center}
+#done .row .btn{flex:1 1 10em}
+#done .msg{color:var(--soft);margin-top:6px}
+.fire{animation:fire 1.2s ease-out}
+@keyframes fire{0%{filter:drop-shadow(0 0 0 var(--pink))}40%{filter:drop-shadow(0 0 18px var(--pink))}100%{filter:drop-shadow(0 0 0 var(--pink))}}
+
+/* 词库 */
+#lib .top h1{font-size:32px}
+#lib input{width:100%;font-size:16px;min-height:48px;padding:0 14px;border-radius:12px;border:2px solid var(--line);background:var(--paper);color:var(--ink)}
+.chips{display:flex;gap:6px;overflow-x:auto;padding:10px 0;scrollbar-width:none}
+.chips button{flex:none;min-height:38px;padding:0 12px;border-radius:999px;background:var(--paper);font-size:14px;font-weight:600}
+.chips button.on{background:var(--stain);color:var(--paper)}
+.words{display:grid;gap:6px}
+.w{display:grid;grid-template-columns:12px minmax(0,1fr) 44px;gap:10px;align-items:center;background:var(--paper);border-radius:12px;padding:8px 6px 8px 12px}
+.w i{width:10px;height:10px;border-radius:50%;background:var(--faint)}
+.w i.l{background:var(--stain)}.w i.m{background:var(--pink)}
+.w b{font-size:16px}.w span{display:block;font-size:15px}.w small{display:block;color:var(--soft);font-size:13px;line-height:1.35}
+.legend{display:flex;flex-wrap:wrap;gap:4px 14px;font-size:13px;color:var(--soft);margin-top:4px}
+.legend i{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:5px;vertical-align:-1px;background:var(--faint)}
+.legend i.l{background:var(--stain)}.legend i.m{background:var(--pink)}
+</style>
+</head>
+<body>
+<main>
+
+<section id="home">
+  <div class="top">
+    <h1>点亮神经元</h1>
+    <button class="icon" id="toLib" aria-label="词库"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M4 5h6a2 2 0 0 1 2 2v13a2 2 0 0 0-2-2H4zM20 5h-6a2 2 0 0 0-2 2v13a2 2 0 0 1 2-2h6z"/></svg></button>
+    <p>神经解剖与神经生理术语，每天学一点。每学会一个词，神经元上就多亮一根树突棘。</p>
+  </div>
+  <svg id="neuron" viewBox="0 0 400 292" role="img" aria-label="学习进度：每根树突是一章，每个小点是一个术语"></svg>
+  <div class="legend"><span><i></i>没学</span><span><i class="l"></i>学过</span><span><i class="m"></i>已掌握</span></div>
+  <div class="stats">
+    <div><b id="stStreak">0</b>连续天数</div>
+    <div><b id="stSeen">0</b>学过</div>
+    <div><b id="stMaster">0</b>已掌握</div>
+  </div>
+  <div class="today">
+    <h2 id="tdTitle">今天的练习</h2>
+    <p id="tdText"></p>
+    <div class="row" id="tdBtns"></div>
+  </div>
+  <div class="sec">
+    <h2>新词从哪一章来</h2>
+    <p class="auto" id="autoLine"></p>
+    <div class="chs" id="chs"></div>
+  </div>
+  <div class="sec">
+    <h2>设置</h2>
+    <div class="set">
+      <div><label>每天新词</label><div class="seg" id="segDaily"></div></div>
+      <div><label>音效</label><div class="seg" id="segSound"></div></div>
+      <div><label>新词自动读英文</label><div class="seg" id="segVoice"></div></div>
+    </div>
+  </div>
+  <p class="foot" id="sync">正在读取进度……</p>
+</section>
+
+<section id="play" hidden>
+  <div class="pbar">
+    <button class="icon" id="quit" aria-label="回首页"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+    <div class="axon" aria-hidden="true"><div class="fill" id="fill"></div><div class="nodes"></div></div>
+    <span class="combo" id="combo"></span>
+  </div>
+  <div id="stage"></div>
+</section>
+
+<section id="done" hidden></section>
+
+<section id="lib" hidden>
+  <div class="top">
+    <h1>词库</h1>
+    <button class="icon" id="libBack" aria-label="回首页"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+  </div>
+  <input id="q" type="search" placeholder="搜英文或中文" autocomplete="off" autocapitalize="off" spellcheck="false">
+  <div class="chips" id="libChips"></div>
+  <div class="legend"><span><i></i>没学</span><span><i class="l"></i>学过</span><span><i class="m"></i>已掌握</span></div>
+  <div class="words" id="words" style="margin-top:8px"></div>
+</section>
+
+</main>
+
+<div class="fb" id="fb" aria-live="polite"><div><h3 id="fbH"></h3><p id="fbP"></p><small id="fbS"></small><button class="btn" id="fbBtn">继续</button></div></div>
+
+<script id="data" type="application/json">{"topics":["1. Nervous system divisions and cells 神经系统分区与细胞","2. Brain regions 脑区","3. Spinal cord and peripheral nerves 脊髓与周围神经","4. Meninges, ventricles, CSF and blood supply 脑膜、脑室、脑脊液与血供","5. Membrane potential and action potential 膜电位与动作电位","6. Synaptic transmission, neurotransmitters and receptors 突触传递、神经递质与受体","7. Sensory systems 感觉系统","8. Motor systems 运动系统","9. Autonomic nervous system 自主神经系统","10. Learning, memory and plasticity 学习、记忆与可塑性"],"terms":[[0,"nervous system","神经系统","Brain, spinal cord and all nerves"],[0,"central nervous system (CNS)","中枢神经系统","Brain and spinal cord"],[0,"peripheral nervous system (PNS)","周围神经系统（外周神经系统）","Cranial nerves, spinal nerves and ganglia"],[0,"somatic nervous system","躯体神经系统","Controls skeletal muscle and body sensation"],[0,"autonomic nervous system (ANS)","自主神经系统（植物神经系统）","Controls smooth muscle, heart and glands"],[0,"neuron","神经元","Excitable cell that carries electrical signals"],[0,"soma (cell body)","胞体","Holds the nucleus and most organelles"],[0,"dendrite","树突","Receives synaptic input"],[0,"dendritic spine","树突棘","Small protrusion; site of most excitatory synapses"],[0,"axon","轴突","Carries action potentials away from the soma"],[0,"axon hillock","轴丘","Cone-shaped region where the axon leaves the soma"],[0,"axon initial segment","轴突起始段","Dense Na+ channels; usual site of AP initiation"],[0,"axon terminal","轴突终末","Presynaptic ending that releases transmitter"],[0,"Nissl body","尼氏体","Rough ER clusters; absent from the axon hillock"],[0,"anterograde / retrograde axonal transport","顺向／逆向轴浆运输","Soma to terminal (kinesin) / terminal to soma (dynein)"],[0,"multipolar neuron","多极神经元","One axon, many dendrites; most common type"],[0,"bipolar neuron","双极神经元","One axon and one dendrite, e.g. retina"],[0,"pseudounipolar neuron","假单极神经元","One process that splits in two, e.g. DRG neurons"],[0,"afferent (sensory) neuron","传入（感觉）神经元","Carries signals toward the CNS"],[0,"efferent (motor) neuron","传出（运动）神经元","Carries signals away from the CNS"],[0,"interneuron","中间神经元","Connects neurons within the CNS"],[0,"neuroglia (glia)","神经胶质细胞","Support cells of the nervous system"],[0,"astrocyte","星形胶质细胞","Ion and transmitter buffering; supports blood-brain barrier"],[0,"oligodendrocyte","少突胶质细胞","Forms myelin in the CNS; one cell wraps many axons"],[0,"Schwann cell","施万细胞（雪旺细胞）","Forms myelin in the PNS; one cell per internode"],[0,"microglia","小胶质细胞","Resident immune cells of the CNS"],[0,"ependymal cell","室管膜细胞","Lines ventricles and central canal"],[0,"myelin sheath","髓鞘","Insulating wrap that speeds conduction"],[0,"node of Ranvier","郎飞结","Gap in myelin where the AP is regenerated"],[0,"gray matter","灰质","Rich in cell bodies and dendrites"],[0,"white matter","白质","Rich in myelinated axons"],[0,"nucleus / ganglion","神经核／神经节","Cluster of cell bodies in the CNS / PNS"],[0,"tract / nerve","纤维束／神经","Bundle of axons in the CNS / PNS"],[0,"blood-brain barrier","血脑屏障","Tight junctions of brain capillary endothelium"],[1,"cerebrum","大脑（端脑）","Two cerebral hemispheres"],[1,"cerebral hemisphere","大脑半球","Left and right halves of the cerebrum"],[1,"cerebral cortex","大脑皮质（大脑皮层）","Outer layer of gray matter, mostly six layers"],[1,"gyrus / sulcus","脑回／脑沟","Ridge / groove on the brain surface"],[1,"longitudinal fissure","大脑纵裂","Separates the two hemispheres"],[1,"central sulcus","中央沟","Separates frontal and parietal lobes"],[1,"lateral sulcus (Sylvian fissure)","外侧沟","Separates temporal lobe from frontal and parietal lobes"],[1,"frontal lobe","额叶","Movement, planning, decision making"],[1,"parietal lobe","顶叶","Body sensation and spatial attention"],[1,"temporal lobe","颞叶","Hearing, language comprehension, memory"],[1,"occipital lobe","枕叶","Vision"],[1,"insula","岛叶","Hidden in the lateral sulcus; taste and interoception"],[1,"precentral gyrus","中央前回","Primary motor cortex"],[1,"postcentral gyrus","中央后回","Primary somatosensory cortex"],[1,"Broca’s area","布罗卡区（运动性语言中枢）","Speech production; usually left inferior frontal gyrus"],[1,"Wernicke’s area","韦尼克区（感觉性语言中枢）","Language comprehension; usually left superior temporal gyrus"],[1,"corpus callosum","胼胝体","Largest commissure linking the hemispheres"],[1,"basal ganglia (basal nuclei)","基底神经节（基底核）","Action selection and movement control"],[1,"caudate nucleus","尾状核","Part of the striatum"],[1,"putamen","壳核","Part of the striatum, with the caudate"],[1,"globus pallidus","苍白球","Main output of the basal ganglia, with SNr"],[1,"substantia nigra","黑质","Dopamine neurons (pars compacta); lost in Parkinson’s disease"],[1,"subthalamic nucleus","底丘脑核","Part of the indirect pathway"],[1,"diencephalon","间脑","Thalamus, hypothalamus, epithalamus"],[1,"thalamus","丘脑","Relay station for most sensory input to cortex"],[1,"hypothalamus","下丘脑","Homeostasis, hormones, autonomic control"],[1,"limbic system","边缘系统","Emotion, motivation and memory circuits"],[1,"hippocampus","海马","Forms new declarative and spatial memories"],[1,"amygdala","杏仁核","Fear and emotional learning"],[1,"cingulate gyrus","扣带回","Emotion, attention and error monitoring"],[1,"brainstem","脑干","Midbrain, pons and medulla"],[1,"midbrain (mesencephalon)","中脑","Holds substantia nigra and superior/inferior colliculi"],[1,"pons","脑桥","Relays cortex to cerebellum; breathing control"],[1,"medulla oblongata","延髓","Vital centers for heart rate, blood pressure, breathing"],[1,"reticular formation","网状结构","Arousal and sleep-wake control"],[1,"cerebellum","小脑","Coordination, balance, motor learning"],[1,"cerebellar vermis","小脑蚓部","Midline part; posture and balance"],[2,"spinal cord","脊髓","Ends at about L1–L2 in adults"],[2,"cervical / thoracic / lumbar / sacral segments","颈段／胸段／腰段／骶段","8 C, 12 T, 5 L, 5 S, 1 Co"],[2,"cervical enlargement","颈膨大","Supplies the upper limbs"],[2,"lumbosacral enlargement","腰骶膨大","Supplies the lower limbs"],[2,"conus medullaris","脊髓圆锥","Tapered lower end of the cord"],[2,"cauda equina","马尾","Lumbar and sacral roots below the cord"],[2,"filum terminale","终丝","Pia extension anchoring the cord to the coccyx"],[2,"dorsal (posterior) horn","后角","Sensory processing"],[2,"ventral (anterior) horn","前角","Cell bodies of lower motor neurons"],[2,"lateral horn","侧角","Sympathetic preganglionic neurons, T1–L2"],[2,"central canal","中央管","Continuous with the fourth ventricle"],[2,"dorsal column (posterior funiculus)","后索","Fine touch, vibration, proprioception"],[2,"dorsal root","后根","Sensory (afferent) fibers"],[2,"ventral root","前根","Motor (efferent) fibers"],[2,"dorsal root ganglion (DRG)","脊神经节（后根神经节）","Cell bodies of primary sensory neurons"],[2,"Bell–Magendie law","贝尔－马让迪定律","Dorsal roots are sensory, ventral roots are motor"],[2,"spinal nerve","脊神经","31 pairs; mixed sensory and motor"],[2,"cranial nerve","脑神经","12 pairs, numbered I to XII"],[2,"olfactory / optic / oculomotor nerve","嗅神经／视神经／动眼神经","CN I / II / III"],[2,"trigeminal nerve","三叉神经","CN V; face sensation and chewing muscles"],[2,"facial nerve","面神经","CN VII; muscles of facial expression"],[2,"vagus nerve","迷走神经","CN X; main parasympathetic nerve to thoracic and abdominal organs"],[2,"dermatome","皮节","Skin area supplied by one spinal segment"],[2,"myotome","肌节","Muscles supplied by one spinal segment"],[2,"nerve plexus","神经丛","Network where spinal nerves rejoin"],[2,"brachial plexus","臂丛","C5–T1; supplies the upper limb"],[2,"sciatic nerve","坐骨神经","Largest nerve in the body; L4–S3"],[2,"epineurium / perineurium / endoneurium","神经外膜／神经束膜／神经内膜","Covers the whole nerve / a fascicle / one fiber"],[3,"meninges","脑膜（被膜）","Three protective membranes around brain and cord"],[3,"dura mater","硬脑膜（硬膜）","Tough outer layer"],[3,"arachnoid mater","蛛网膜","Thin middle layer"],[3,"pia mater","软脑膜（软膜）","Delicate inner layer stuck to the brain surface"],[3,"epidural space","硬膜外隙","Site of epidural anesthesia in the spine"],[3,"subdural space","硬膜下隙","Potential space; subdural hematoma forms here"],[3,"subarachnoid space","蛛网膜下腔（隙）","Contains CSF and major arteries"],[3,"dural venous sinus","硬脑膜静脉窦","Venous channels between dura layers"],[3,"superior sagittal sinus","上矢状窦","Receives CSF via arachnoid granulations"],[3,"arachnoid granulation","蛛网膜粒","Returns CSF to venous blood"],[3,"ventricular system","脑室系统","Four CSF-filled cavities"],[3,"lateral ventricle","侧脑室","One in each hemisphere"],[3,"interventricular foramen (foramen of Monro)","室间孔","Links lateral ventricles to the third ventricle"],[3,"third ventricle","第三脑室","Midline, within the diencephalon"],[3,"cerebral aqueduct","中脑水管（大脑导水管）","Links third and fourth ventricles"],[3,"fourth ventricle","第四脑室","Between brainstem and cerebellum"],[3,"choroid plexus","脉络丛","Produces most CSF"],[3,"cerebrospinal fluid (CSF)","脑脊液","About 150 mL in total; cushions the brain"],[3,"hydrocephalus","脑积水","Build-up of CSF that enlarges the ventricles"],[3,"lumbar puncture","腰椎穿刺","CSF sampling below the end of the cord, usually L3–L4"],[3,"internal carotid artery","颈内动脉","Supplies most of the cerebrum (anterior circulation)"],[3,"vertebral artery","椎动脉","Joins its partner to form the basilar artery"],[3,"basilar artery","基底动脉","Supplies brainstem and cerebellum (posterior circulation)"],[3,"circle of Willis","大脑动脉环（Willis 环）","Arterial ring at the base of the brain"],[3,"anterior cerebral artery (ACA)","大脑前动脉","Medial frontal and parietal lobes"],[3,"middle cerebral artery (MCA)","大脑中动脉","Most of the lateral hemisphere"],[3,"posterior cerebral artery (PCA)","大脑后动脉","Occipital lobe and inferior temporal lobe"],[3,"anterior / posterior communicating artery","前交通动脉／后交通动脉","Links that complete the circle of Willis"],[3,"ischemic / hemorrhagic stroke","缺血性／出血性脑卒中","Blocked vessel / bleeding vessel"],[4,"membrane potential","膜电位","Voltage across the cell membrane, inside relative to outside"],[4,"resting membrane potential","静息膜电位","About −60 to −70 mV in neurons"],[4,"ion channel","离子通道","Membrane protein pore for selected ions"],[4,"leak channel","漏通道（非门控通道）","Always open; K+ leak sets the resting potential"],[4,"voltage-gated channel","电压门控通道","Opens in response to membrane voltage change"],[4,"ligand-gated channel","配体门控通道","Opens when a transmitter binds"],[4,"Na+/K+ pump (Na+/K+-ATPase)","钠钾泵（钠钾 ATP 酶）","Pumps 3 Na+ out and 2 K+ in per ATP"],[4,"concentration gradient","浓度梯度","Difference in ion concentration across the membrane"],[4,"electrochemical gradient","电化学梯度","Combined chemical and electrical driving force"],[4,"equilibrium (reversal) potential","平衡电位（反转电位）","Voltage at which net ion flow is zero"],[4,"Nernst equation","能斯特方程","Gives the equilibrium potential of one ion"],[4,"Goldman (GHK) equation","戈德曼方程","Gives membrane potential from several ions and their permeabilities"],[4,"depolarization","去极化","Membrane potential becomes less negative"],[4,"repolarization","复极化","Return toward the resting potential"],[4,"hyperpolarization","超极化","Membrane potential becomes more negative than rest"],[4,"afterhyperpolarization (undershoot)","后超极化","Dip below rest after a spike, from slow K+ channel closing"],[4,"threshold","阈电位","Voltage at which an action potential is triggered, about −55 mV"],[4,"action potential","动作电位","Brief, regenerative, propagating voltage spike"],[4,"all-or-none","全或无","Spike size does not depend on stimulus size"],[4,"overshoot","超射","Part of the spike above 0 mV"],[4,"inactivation","失活","Na+ channel closes by its inactivation gate despite depolarization"],[4,"absolute refractory period","绝对不应期","No second spike possible; Na+ channels inactivated"],[4,"relative refractory period","相对不应期","A stronger stimulus can fire a spike"],[4,"graded (local) potential","局部电位（分级电位）","Size varies with stimulus; decays with distance"],[4,"temporal summation","时间总和","Inputs added over time at one site"],[4,"spatial summation","空间总和","Inputs added from different sites at once"],[4,"length constant","长度常数","Distance over which a passive signal falls to 37%"],[4,"membrane capacitance","膜电容","Membrane stores charge; slows voltage change"],[4,"saltatory conduction","跳跃式传导","Spike jumps from node to node in myelinated axons"],[4,"conduction velocity","传导速度","Rises with axon diameter and myelination"],[4,"tetrodotoxin (TTX)","河豚毒素","Blocks voltage-gated Na+ channels"],[4,"tetraethylammonium (TEA)","四乙铵","Blocks voltage-gated K+ channels"],[5,"synapse","突触","Junction where one neuron signals to another cell"],[5,"chemical synapse","化学突触","Signals with a released transmitter; one-way"],[5,"electrical synapse","电突触","Current flows directly through gap junctions"],[5,"gap junction","缝隙连接","Connexin channels linking two cells"],[5,"presynaptic membrane","突触前膜","Releasing side"],[5,"postsynaptic membrane","突触后膜","Receiving side, rich in receptors"],[5,"synaptic cleft","突触间隙","About 20 nm gap between the two membranes"],[5,"synaptic vesicle","突触小泡（突触囊泡）","Stores transmitter in the terminal"],[5,"active zone","活性区","Release site where vesicles dock"],[5,"exocytosis","胞吐","Vesicle fuses with the membrane to release contents"],[5,"SNARE proteins","SNARE 蛋白","Drive vesicle fusion; targets of botulinum toxin"],[5,"quantal release","量子释放","Transmitter is released in vesicle-sized packets"],[5,"neurotransmitter","神经递质","Chemical messenger released at synapses"],[5,"excitatory postsynaptic potential (EPSP)","兴奋性突触后电位","Depolarizing; moves the cell toward threshold"],[5,"inhibitory postsynaptic potential (IPSP)","抑制性突触后电位","Usually hyperpolarizing; moves the cell away from threshold"],[5,"ionotropic receptor","离子型受体","Receptor is itself an ion channel; fast"],[5,"metabotropic receptor","代谢型受体","Acts through G proteins; slower, longer-lasting"],[5,"G protein-coupled receptor (GPCR)","G 蛋白偶联受体","Seven-transmembrane metabotropic receptor"],[5,"second messenger","第二信使","e.g. cAMP, IP3, Ca2+"],[5,"reuptake","再摄取","Transporters clear transmitter back into the terminal"],[5,"acetylcholine (ACh)","乙酰胆碱","Transmitter at the neuromuscular junction and in the ANS"],[5,"acetylcholinesterase (AChE)","乙酰胆碱酯酶","Breaks down ACh in the cleft"],[5,"nicotinic ACh receptor","烟碱型乙酰胆碱受体（N 受体）","Ionotropic; skeletal muscle and autonomic ganglia"],[5,"muscarinic ACh receptor","毒蕈碱型乙酰胆碱受体（M 受体）","Metabotropic; parasympathetic target organs"],[5,"glutamate","谷氨酸","Main excitatory transmitter in the CNS"],[5,"AMPA receptor","AMPA 受体","Fast glutamate receptor; Na+ and K+"],[5,"NMDA receptor","NMDA 受体","Needs glutamate plus depolarization to remove Mg2+ block; passes Ca2+"],[5,"GABA (γ-aminobutyric acid)","γ-氨基丁酸","Main inhibitory transmitter in the brain"],[5,"glycine","甘氨酸","Main inhibitory transmitter in spinal cord and brainstem"],[5,"dopamine","多巴胺","Reward and movement; made in substantia nigra and VTA"],[5,"norepinephrine (noradrenaline)","去甲肾上腺素","Arousal; locus coeruleus; sympathetic postganglionic transmitter"],[5,"serotonin (5-HT)","5-羟色胺（血清素）","Mood and sleep; raphe nuclei"],[5,"neuropeptide","神经肽","e.g. substance P, endorphins; often co-released"],[5,"neuromuscular junction (NMJ)","神经肌肉接头","Motor neuron to skeletal muscle synapse"],[5,"end-plate potential (EPP)","终板电位","Large EPSP at the NMJ; normally always reaches threshold"],[6,"sensory receptor","感受器","Cell or ending that detects a stimulus"],[6,"sensory transduction","感觉换能（感觉转导）","Turning a stimulus into an electrical signal"],[6,"receptor potential","感受器电位","Graded potential produced by a receptor"],[6,"adaptation","适应","Response fades during a constant stimulus"],[6,"receptive field","感受野","Area where a stimulus changes a neuron’s firing"],[6,"sensory modality","感觉模态（感觉形式）","Type of sensation, e.g. touch, pain, vision"],[6,"mechanoreceptor","机械感受器","Responds to pressure, stretch or vibration"],[6,"Pacinian corpuscle","环层小体（帕奇尼小体）","Rapidly adapting; vibration"],[6,"Meissner’s corpuscle","触觉小体（迈斯纳小体）","Rapidly adapting; light touch in glabrous skin"],[6,"thermoreceptor","温度感受器","Responds to warmth or cold"],[6,"nociceptor","伤害性感受器","Free nerve ending that signals tissue damage (pain)"],[6,"proprioceptor","本体感受器","Signals limb position and movement"],[6,"dorsal column–medial lemniscus pathway","后索–内侧丘系通路","Fine touch, vibration, proprioception; crosses in the medulla"],[6,"spinothalamic tract (anterolateral system)","脊髓丘脑束（前外侧系统）","Pain and temperature; crosses in the spinal cord"],[6,"somatotopy / homunculus","躯体定位／感觉小人","Body map laid out across the cortex"],[6,"primary somatosensory cortex (S1)","初级躯体感觉皮质","Postcentral gyrus"],[6,"referred pain","牵涉痛","Visceral pain felt at a body-surface site"],[6,"retina","视网膜","Light-sensitive layer at the back of the eye"],[6,"photoreceptor","光感受器","Rods and cones"],[6,"rod","视杆细胞","Dim-light vision; no color"],[6,"cone","视锥细胞","Color and fine detail; packed in the fovea"],[6,"retinal ganglion cell","视网膜神经节细胞","Output neuron; its axons form the optic nerve"],[6,"optic chiasm","视交叉","Nasal retina fibers cross here"],[6,"lateral geniculate nucleus (LGN)","外侧膝状体","Thalamic relay for vision"],[6,"primary visual cortex (V1)","初级视皮质","Occipital lobe, along the calcarine sulcus"],[6,"cochlea","耳蜗","Hearing organ of the inner ear"],[6,"basilar membrane","基底膜","Vibrates at different places for different pitches"],[6,"organ of Corti","螺旋器（柯蒂器）","Holds the auditory hair cells"],[6,"hair cell","毛细胞","Mechanoreceptor of hearing and balance"],[6,"medial geniculate nucleus (MGN)","内侧膝状体","Thalamic relay for hearing"],[6,"vestibular system","前庭系统","Balance and head motion"],[6,"semicircular canal","半规管","Detects head rotation"],[6,"olfactory bulb","嗅球","First relay for smell; bypasses the thalamus"],[6,"taste bud","味蕾","Holds taste (gustatory) receptor cells"],[7,"motor unit","运动单位","One motor neuron plus all the muscle fibers it supplies"],[7,"size principle","大小原则","Small motor units are recruited before large ones"],[7,"lower motor neuron (LMN)","下运动神经元","In ventral horn or brainstem nuclei; directly supplies muscle"],[7,"upper motor neuron (UMN)","上运动神经元","In cortex or brainstem; controls lower motor neurons"],[7,"alpha motor neuron","α运动神经元","Supplies extrafusal (force-producing) muscle fibers"],[7,"gamma motor neuron","γ运动神经元","Supplies intrafusal fibers; sets spindle sensitivity"],[7,"muscle spindle","肌梭","Senses muscle length and rate of stretch"],[7,"Golgi tendon organ","腱器官（高尔基腱器官）","Senses muscle tension"],[7,"reflex arc","反射弧","Receptor, afferent, center, efferent, effector"],[7,"stretch (myotatic) reflex","牵张反射","Stretch makes the same muscle contract; monosynaptic"],[7,"knee-jerk (patellar) reflex","膝跳反射","Classic stretch reflex, L2–L4"],[7,"reciprocal inhibition","交互抑制","Antagonist muscle is inhibited during a reflex"],[7,"flexor (withdrawal) reflex","屈肌反射（屈曲反射）","Painful stimulus makes the limb pull away"],[7,"muscle tone","肌张力","Resting tension of muscle"],[7,"excitation–contraction coupling","兴奋–收缩耦联","Muscle AP releases Ca2+ to trigger contraction"],[7,"corticospinal tract","皮质脊髓束","Main voluntary motor pathway (pyramidal tract)"],[7,"pyramidal decussation","锥体交叉","About 90% of corticospinal fibers cross in the lower medulla"],[7,"extrapyramidal system","锥体外系","Motor circuits outside the pyramidal tract"],[7,"primary motor cortex (M1)","初级运动皮质","Precentral gyrus"],[7,"premotor cortex","运动前区（运动前皮质）","Plans movements guided by external cues"],[7,"supplementary motor area (SMA)","辅助运动区","Plans self-initiated movement sequences"],[7,"direct / indirect pathway","直接通路／间接通路","Basal ganglia routes that promote / suppress movement"],[7,"Purkinje cell","浦肯野细胞","Sole output of cerebellar cortex; inhibitory (GABA)"],[7,"deep cerebellar nuclei","小脑深部核团","Final output of the cerebellum"],[7,"central pattern generator","中枢模式发生器","Spinal circuit that makes rhythmic movement such as walking"],[7,"ataxia","共济失调","Uncoordinated movement, often from cerebellar damage"],[7,"spasticity","痉挛（痉挛状态）","Velocity-dependent rise in tone; UMN sign"],[7,"Babinski sign","巴宾斯基征","Big toe extends on sole stroking; UMN sign in adults"],[7,"fasciculation","肌束震颤","Visible twitching; LMN sign"],[8,"sympathetic nervous system","交感神经系统","Fight-or-flight responses"],[8,"parasympathetic nervous system","副交感神经系统","Rest-and-digest responses"],[8,"enteric nervous system","肠神经系统","Neuron network in the gut wall"],[8,"myenteric plexus","肌间神经丛","Controls gut motility"],[8,"submucosal plexus","黏膜下神经丛","Controls gut secretion and blood flow"],[8,"preganglionic neuron","节前神经元","Cell body in the CNS; usually myelinated (B fibers)"],[8,"postganglionic neuron","节后神经元","Cell body in an autonomic ganglion; unmyelinated (C fibers)"],[8,"thoracolumbar outflow","胸腰部输出","Sympathetic preganglionic neurons, T1–L2"],[8,"craniosacral outflow","颅骶部输出","Parasympathetic: CN III, VII, IX, X and S2–S4"],[8,"intermediolateral cell column","中间外侧核（中间外侧柱）","Lateral horn site of sympathetic preganglionic neurons"],[8,"sympathetic trunk (paravertebral ganglia)","交感干（椎旁神经节）","Chain of ganglia beside the spine"],[8,"prevertebral ganglia","椎前神经节","e.g. celiac ganglion; supply abdominal organs"],[8,"adrenal medulla","肾上腺髓质","Modified sympathetic ganglion; releases epinephrine into blood"],[8,"epinephrine (adrenaline)","肾上腺素","Main hormone of the adrenal medulla"],[8,"cholinergic","胆碱能的","Uses acetylcholine"],[8,"adrenergic","肾上腺素能的","Uses norepinephrine or epinephrine"],[8,"alpha-adrenergic receptor","α肾上腺素能受体","α1 mainly constricts blood vessels"],[8,"beta-adrenergic receptor","β肾上腺素能受体","β1 raises heart rate; β2 relaxes bronchi"],[8,"fight-or-flight response","战斗或逃跑反应","Faster heart, dilated pupils and bronchi, less digestion"],[8,"rest-and-digest","休息与消化","Slower heart, more saliva and gut motility"],[8,"dual innervation","双重支配","Most organs get both sympathetic and parasympathetic input"],[8,"autonomic tone","自主神经紧张性","Ongoing baseline activity; vagal tone slows the resting heart"],[8,"mydriasis / miosis","瞳孔散大／瞳孔缩小","Sympathetic / parasympathetic effect on the pupil"],[8,"vasoconstriction / vasodilation","血管收缩／血管舒张","Narrowing / widening of blood vessels"],[8,"baroreceptor reflex","压力感受性反射（减压反射）","Keeps blood pressure steady beat to beat"],[8,"nucleus of the solitary tract (NTS)","孤束核","Receives visceral sensory input in the medulla"],[8,"sweat glands (sympathetic cholinergic)","汗腺（交感胆碱能支配）","Sympathetic, but postganglionic fibers release ACh"],[9,"learning","学习","Acquiring new information or behavior"],[9,"memory","记忆","Storing and retrieving learned information"],[9,"declarative (explicit) memory","陈述性（外显）记忆","Facts and events; depends on the medial temporal lobe"],[9,"episodic memory","情景记忆","Personal events tied to time and place"],[9,"semantic memory","语义记忆","General facts and knowledge"],[9,"nondeclarative (implicit) memory","非陈述性（内隐）记忆","Skills, habits, priming, conditioning"],[9,"procedural memory","程序性记忆","Motor skills; basal ganglia and cerebellum"],[9,"working memory","工作记忆","Holding information briefly for use; prefrontal cortex"],[9,"short-term / long-term memory","短时记忆／长时记忆","Seconds to minutes / hours to a lifetime"],[9,"memory consolidation","记忆巩固","Making a new memory stable; needs protein synthesis"],[9,"reconsolidation","再巩固","A retrieved memory becomes unstable and is stored again"],[9,"habituation","习惯化","Response falls with a repeated harmless stimulus"],[9,"sensitization","敏感化","Response grows after a strong or harmful stimulus"],[9,"classical (Pavlovian) conditioning","经典条件反射","A neutral cue is paired with a meaningful stimulus"],[9,"operant (instrumental) conditioning","操作性条件反射","Behavior shaped by its consequences"],[9,"fear conditioning","恐惧条件反射","Cue paired with shock leads to freezing; amygdala-dependent"],[9,"extinction","消退","Conditioned response fades when the cue is given alone"],[9,"anterograde / retrograde amnesia","顺行性遗忘／逆行性遗忘","Can’t form new memories / loses old ones"],[9,"synaptic plasticity","突触可塑性","Activity-dependent change in synaptic strength"],[9,"long-term potentiation (LTP)","长时程增强","Lasting increase in synaptic strength"],[9,"long-term depression (LTD)","长时程抑制","Lasting decrease in synaptic strength"],[9,"Hebbian learning","赫布学习","Cells that fire together wire together"],[9,"spike-timing-dependent plasticity (STDP)","脉冲时间依赖可塑性","Pre-before-post spiking gives LTP; the reverse gives LTD"],[9,"dentate gyrus","齿状回","Hippocampal input region; site of adult neurogenesis"],[9,"CA1 / CA3","CA1 区／CA3 区","Hippocampal fields of Ammon’s horn"],[9,"Schaffer collateral","谢弗侧支","CA3 to CA1 pathway; classic LTP model"],[9,"CaMKII","钙／钙调蛋白依赖性蛋白激酶 II","Activated by Ca2+ entry; key for LTP induction"],[9,"CREB","cAMP 反应元件结合蛋白","Transcription factor for long-term memory"],[9,"immediate early gene (IEG)","即刻早期基因","e.g. c-Fos, Arc; used to map activated neurons"],[9,"adult neurogenesis","成年神经发生","New neurons born in the adult brain"]]}</script>
+<script>
+{
+const $ = s => document.querySelector(s);
+const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const RAW = JSON.parse($('#data').textContent);
+const CH = RAW.topics.map((s, i) => {
+  const m = s.match(/^(\d+)\.\s*(.+?)\s+([\u4e00-\u9fff].*)$/);
+  return m ? {n: i, en: m[2], zh: m[3]} : {n: i, en: s, zh: s};
+});
+const T = RAW.terms.map((a, i) => ({i, c: a[0], en: a[1], zh: a[2], note: a[3], k: a[1]}));
+const BY = CH.map((_, c) => T.filter(t => t.c === c));
+const K = new Map(T.map(t => [t.k, t]));
+const IV = [0, 1, 2, 4, 7, 15, 30];
+const MASTER = 4;
+const SPK = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9h4l5-4v14l-5-4H4z"/><path d="M16.5 8.5a5 5 0 0 1 0 7M19 6a8.5 8.5 0 0 1 0 12"/></svg>';
+
+const pad = n => String(n).padStart(2, '0');
+const dstr = d => d.getFullYear() + '-' + pad(d.getMonth() + 1) + '-' + pad(d.getDate());
+const today = () => dstr(new Date());
+const addDays = (s, n) => { const [y, m, d] = s.split('-').map(Number); return dstr(new Date(y, m - 1, d + n)); };
+const shuffle = a => { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
+
+/* ---------- 进度存储 ---------- */
+const DEF = {v: 1, t: 0, cards: {}, log: {}, daily: 10, chap: -1, mute: false, voice: true};
+const fix = o => {
+  const s = Object.assign(JSON.parse(JSON.stringify(DEF)), o ? JSON.parse(JSON.stringify(o)) : {});
+  if (!s.cards || typeof s.cards !== 'object') s.cards = {};
+  if (!s.log || typeof s.log !== 'object') s.log = {};
+  return s;
+};
+const LK = 'neuro-vocab-v1';
+let S = fix(null);
+try { const j = localStorage.getItem(LK); if (j) S = fix(JSON.parse(j)); } catch (e) {}
+let ref = null, remoteOK = false, saving = false, again = false, timer = 0, syncState = 'wait';
+
+function setSync(s) {
+  syncState = s;
+  $('#sync').textContent = s === 'ok' ? '进度存在你的 Claude 账号里，换手机或电脑打开也接得上。'
+    : s === 'err' ? '这次没能同步到账号，进度先存在这个浏览器里，下次打开会再试。'
+    : s === 'local' ? '进度现在只存在这个浏览器里。清除浏览器数据会清掉进度。'
+    : '正在读取进度……';
+}
+function save() {
+  S.t = Date.now();
+  try { localStorage.setItem(LK, JSON.stringify(S)); } catch (e) {}
+  clearTimeout(timer); timer = setTimeout(push, 700);
+}
+async function push() {
+  if (!ref || !remoteOK) return;
+  if (saving) { again = true; return; }
+  saving = true;
+  try { await ref.set(JSON.parse(JSON.stringify(S))); setSync('ok'); } catch (e) { setSync('err'); }
+  saving = false;
+  if (again) { again = false; push(); }
+}
+async function connect() {
+  if (!window.claude || !window.claude.use) { setSync('local'); return; }
+  const late = ms => new Promise((_, j) => setTimeout(() => j(new Error('timeout')), ms));
+  try {
+    const [d, u] = await Promise.race([Promise.all([window.claude.use('db'), window.claude.use('user')]), late(20000)]);
+    if (!d || !u) { setSync('local'); return; }
+    const id = await u.id();
+    if (!id) { setSync('local'); return; }
+    ref = d.doc('data/users/' + id + '/vocab');
+    const snap = await Promise.race([ref.get(), late(10000)]);
+    if (snap.exists) {
+      const r = fix(snap.data());
+      remoteOK = true;
+      if ((r.t || 0) > (S.t || 0)) {
+        S = r;
+        try { localStorage.setItem(LK, JSON.stringify(S)); } catch (e) {}
+        if (view === 'home') renderHome();
+      } else if ((S.t || 0) > (r.t || 0)) push();
+      setSync('ok');
+    } else if (!(snap.metadata && snap.metadata.fromCache)) {
+      remoteOK = true;
+      if (S.t) push();
+      setSync('ok');
+    } else setSync('local');
+  } catch (e) { setSync(ref ? 'err' : 'local'); }
+}
+
+/* ---------- 记忆规则：盒子 0 是今天正在学，1–6 对应 1/2/4/7/15/30 天后复习 ---------- */
+const learned = () => T.filter(t => S.cards[t.k] && S.cards[t.k].b > 0);
+const mastered = () => T.filter(t => S.cards[t.k] && S.cards[t.k].b >= MASTER);
+const dueList = () => {
+  const td = today();
+  return T.filter(t => { const c = S.cards[t.k]; return c && c.b > 0 && c.d <= td; })
+    .sort((a, b) => S.cards[a.k].d < S.cards[b.k].d ? -1 : S.cards[a.k].d > S.cards[b.k].d ? 1 : S.cards[a.k].b - S.cards[b.k].b)
+    .map(t => t.k);
+};
+const pending = () => T.filter(t => S.cards[t.k] && S.cards[t.k].b === 0).map(t => t.k);
+const finishedToday = () => { const td = today(); return T.filter(t => { const c = S.cards[t.k]; return c && c.s === td && c.b > 0; }).length; };
+function chapOrder() {
+  const first = S.chap >= 0 ? [S.chap] : [];
+  return first.concat(CH.map(c => c.n).filter(n => n !== S.chap));
+}
+function nextUnseen(n, skip) {
+  const out = [];
+  for (const c of chapOrder()) for (const t of BY[c]) {
+    if (out.length >= n) return out;
+    if (!S.cards[t.k] && !(skip && skip.includes(t.k))) out.push(t.k);
+  }
+  return out;
+}
+function newPicks() {
+  const p = pending();
+  const need = Math.max(0, S.daily - finishedToday() - p.length);
+  return p.concat(nextUnseen(need, p));
+}
+function introduce(k) {
+  if (!S.cards[k]) { const td = today(); S.cards[k] = {b: 0, d: td, s: td, w: 0}; save(); }
+}
+function grade(k, ok) {
+  const c = S.cards[k]; if (!c) return;
+  const td = today();
+  if (!ok) c.w = (c.w || 0) + 1;
+  if (c.b === 0) { save(); return; }
+  if (c.d > td) {               // 不在复习日：只在答错时提前到明天
+    if (!ok) { c.b = 1; c.d = addDays(td, 1); }
+    save(); return;
+  }
+  if (ok) { c.b = Math.min(c.b + 1, IV.length - 1); c.d = addDays(td, IV[c.b]); }
+  else { c.b = 1; c.d = addDays(td, 1); }
+  save();
+}
+function streak() {
+  let d = today(), n = 0;
+  if (!(S.log[d] && S.log[d].done)) d = addDays(d, -1);
+  while (S.log[d] && S.log[d].done) { n++; d = addDays(d, -1); }
+  return n;
+}
+
+/* ---------- 声音 ---------- */
+let AC = null;
+function tone(seq) {
+  if (S.mute) return;
+  try {
+    AC = AC || new (window.AudioContext || window.webkitAudioContext)();
+    if (AC.state === 'suspended') AC.resume();
+    let t = AC.currentTime;
+    for (const [f, dur, type] of seq) {
+      const o = AC.createOscillator(), g = AC.createGain();
+      o.type = type || 'triangle'; o.frequency.value = f;
+      g.gain.setValueAtTime(0.0001, t); g.gain.exponentialRampToValueAtTime(0.18, t + 0.015);
+      g.gain.exponentialRampToValueAtTime(0.0001, t + dur);
+      o.connect(g).connect(AC.destination); o.start(t); o.stop(t + dur + 0.02);
+      t += dur * 0.8;
+    }
+  } catch (e) {}
+}
+const sOk = () => tone([[660, .09], [990, .14]]);
+const sNo = () => tone([[220, .18, 'square']]);
+const sWin = () => tone([[523, .1], [659, .1], [784, .1], [1047, .25]]);
+const canSay = 'speechSynthesis' in window;
+function say(text) {
+  if (!canSay) return;
+  try {
+    speechSynthesis.cancel();
+    const u = new SpeechSynthesisUtterance(text.replace(/\s*\/\s*/g, ', ').replace(/[()]/g, ', '));
+    u.lang = 'en-US'; u.rate = 0.9;
+    speechSynthesis.speak(u);
+  } catch (e) {}
+}
+const sayBtn = k => canSay ? `<button class="say" data-say="${esc(k)}" aria-label="读英文">${SPK}</button>` : '';
+
+/* ---------- 视图 ---------- */
+let view = 'home', SESS = null, libChap = -1;
+function show(v) {
+  view = v;
+  for (const id of ['home', 'play', 'done', 'lib']) $('#' + id).hidden = id !== v;
+  if (v !== 'play') hideFb();
+  window.scrollTo(0, 0);
+}
+
+function drawNeuron(svg, opts) {
+  const cx = 200, cy = 214, R = 24, L = 150;
+  let s = '';
+  const ax = [];
+  for (let y = cy + R + 4; y < 288; y += 16) ax.push(`<rect x="${cx - 4.5}" y="${y}" width="9" height="12" rx="4.5" fill="var(--stain)"/>`);
+  s += `<path d="M${cx} ${cy + R - 4}V292" stroke="var(--stain)" stroke-width="2.4"/>` + ax.join('');
+  CH.forEach((ch, c) => {
+    const a = Math.PI + (c + 0.5) * Math.PI / CH.length;
+    const ux = Math.cos(a), uy = Math.sin(a), px = -uy, py = ux;
+    const bend = (c % 2 ? 1 : -1) * 14;
+    const x0 = cx + ux * (R - 6), y0 = cy + uy * (R - 6);
+    const x2 = cx + ux * (R + L), y2 = cy + uy * (R + L);
+    const x1 = cx + ux * (R + L / 2) + px * bend, y1 = cy + uy * (R + L / 2) + py * bend;
+    const P = t => [(1 - t) ** 2 * x0 + 2 * (1 - t) * t * x1 + t * t * x2, (1 - t) ** 2 * y0 + 2 * (1 - t) * t * y1 + t * t * y2];
+    s += `<path d="M${x0.toFixed(1)} ${y0.toFixed(1)}Q${x1.toFixed(1)} ${y1.toFixed(1)} ${x2.toFixed(1)} ${y2.toFixed(1)}" stroke="var(--stain)" stroke-width="5" stroke-linecap="round" fill="none"/>`;
+    const [bx, by] = P(0.55), side = c % 2 ? -1 : 1;
+    s += `<path d="M${bx.toFixed(1)} ${by.toFixed(1)}l${((ux + px * side) * 22).toFixed(1)} ${((uy + py * side) * 22).toFixed(1)}" stroke="var(--stain)" stroke-width="2.6" stroke-linecap="round"/>`;
+    const list = BY[c], n = list.length;
+    list.forEach((t, j) => {
+      const tt = 0.2 + 0.78 * (j + 0.5) / n;
+      const [x, y] = P(tt), off = (j % 2 ? 1 : -1) * 5.5;
+      const cd = S.cards[t.k];
+      const fill = !cd || cd.b === 0 && !opts.pendingLit ? 'var(--faint)' : cd.b >= MASTER ? 'var(--pink)' : 'var(--stain)';
+      const lit = opts.flash && opts.flash.includes(t.k);
+      s += `<circle cx="${(x + px * off).toFixed(1)}" cy="${(y + py * off).toFixed(1)}" r="${lit ? 3.4 : 2.6}" fill="${lit ? 'var(--pink)' : fill}"/>`;
+    });
+    const lx = cx + ux * (R + L + 14), ly = cy + uy * (R + L + 14);
+    const on = S.chap === c && opts.tips;
+    s += `<g class="tip" data-ch="${c}"><circle cx="${lx.toFixed(1)}" cy="${ly.toFixed(1)}" r="11" fill="${on ? 'var(--pink)' : 'var(--stain)'}"/><text class="lab" x="${lx.toFixed(1)}" y="${(ly + 4).toFixed(1)}" text-anchor="middle">${c + 1}</text><title>${esc(ch.zh)}</title></g>`;
+  });
+  s += `<ellipse cx="${cx}" cy="${cy}" rx="${R + 2}" ry="${R}" fill="var(--stain)"/><circle cx="${cx - 4}" cy="${cy - 3}" r="7" fill="var(--bg)" opacity=".5"/>`;
+  svg.innerHTML = s;
+}
+
+function renderHome() {
+  drawNeuron($('#neuron'), {tips: true});
+  $('#stStreak').textContent = streak();
+  $('#stSeen').textContent = learned().length + '/' + T.length;
+  $('#stMaster').textContent = mastered().length;
+  const td = today(), due = dueList(), news = newPicks(), log = S.log[td];
+  const doneToday = log && log.done;
+  const btns = [];
+  if (due.length || news.length) {
+    const parts = [];
+    if (due.length) parts.push(`复习 ${Math.min(due.length, 40)} 个`);
+    if (news.length) {
+      const c = K.get(news[news.length - 1]).c, c0 = K.get(news[0]).c;
+      parts.push(`新词 ${news.length} 个（第 ${c0 + 1}${c !== c0 ? '–' + (c + 1) : ''} 章）`);
+    }
+    $('#tdTitle').textContent = doneToday ? '还有要复习的' : '今天的练习';
+    $('#tdText').textContent = parts.join('，') + '。认词、配对、选择、拼写，错的最后再练一遍。';
+    btns.push(`<button class="btn" data-go="day">${pending().length ? '接着练' : '开始'}</button>`);
+  } else if (!nextUnseen(1).length) {
+    $('#tdTitle').textContent = '全部术语都学过了';
+    $('#tdText').textContent = '今天没有到期要复习的词。可以自由练习，或者在词库里翻翻。';
+  } else {
+    $('#tdTitle').textContent = '今天的练习做完了';
+    $('#tdText').textContent = `今天学了 ${finishedToday()} 个新词。还想练的话，可以多学 ${S.daily} 个，或者随机复习学过的词。`;
+  }
+  if (!due.length && !news.length) {
+    if (nextUnseen(1).length) btns.push(`<button class="btn" data-go="extra">再学 ${S.daily} 个</button>`);
+    if (learned().length >= 4) btns.push(`<button class="btn alt" data-go="free">自由练习</button>`);
+  }
+  $('#tdBtns').innerHTML = btns.join('');
+  $('#autoLine').innerHTML = S.chap >= 0 ? `现在先学第 ${S.chap + 1} 章，学完接着按顺序往后。<button id="autoBtn">改回按顺序</button>` : '现在按章节顺序学。点一章，新词就先从那一章出。';
+  $('#chs').innerHTML = CH.map((ch, c) => {
+    const n = BY[c].length, l = BY[c].filter(t => S.cards[t.k] && S.cards[t.k].b > 0).length, m = BY[c].filter(t => S.cards[t.k] && S.cards[t.k].b >= MASTER).length;
+    return `<button class="ch${S.chap === c ? ' on' : ''}" data-ch="${c}"><i>${c + 1}</i><span><strong>${esc(ch.zh)}</strong><small>${esc(ch.en)}</small><span class="bar"><span class="m" style="width:${m / n * 100}%"></span><span style="width:${(l - m) / n * 100}%"></span></span></span><em>${l}/${n}</em></button>`;
+  }).join('');
+  const seg = (vals, cur, lab) => vals.map((v, i) => `<button class="${v === cur ? 'on' : ''}" data-v="${i}">${lab ? lab[i] : v}</button>`).join('');
+  $('#segDaily').innerHTML = seg([5, 10, 15, 20], S.daily);
+  $('#segSound').innerHTML = seg([false, true], S.mute, ['开', '关']);
+  $('#segVoice').innerHTML = canSay ? seg([true, false], S.voice, ['开', '关']) : '<span style="color:var(--soft);font-size:14px">这个浏览器不支持朗读</span>';
+  setSync(syncState);
+}
+
+/* ---------- 一轮练习 ---------- */
+function build(kind) {
+  let reviews = [], news = [];
+  const items = [];
+  if (kind === 'day') { reviews = dueList().slice(0, 40); news = newPicks(); }
+  if (kind === 'extra') news = nextUnseen(S.daily);
+  if (kind === 'free') {
+    const pool = shuffle(learned().map(t => t.k)).slice(0, 12);
+    pool.forEach((k, i) => items.push(i % 3 === 2 ? {k: 'spell', id: k} : {k: 'mc', id: k, dir: i % 2 ? 'z2e' : 'e2z'}));
+  }
+  reviews.forEach((k, i) => items.push({k: 'mc', id: k, dir: i % 2 ? 'z2e' : 'e2z', rev: 1}));
+  news.forEach((k, i) => items.push({k: 'card', id: k, n: i + 1, of: news.length}));
+  const groups = [];
+  for (let i = 0; i < news.length; i += 5) groups.push(news.slice(i, i + 5));
+  if (groups.length > 1 && groups[groups.length - 1].length < 3) groups[groups.length - 2].push(...groups.pop());
+  groups.filter(g => g.length >= 2).forEach(g => items.push({k: 'match', ids: g}));
+  shuffle(news).forEach((k, i) => items.push({k: 'mc', id: k, dir: i % 2 ? 'z2e' : 'e2z'}));
+  shuffle(news).forEach(k => items.push({k: 'spell', id: k}));
+  return {kind, items, pos: 0, pend: [], right: 0, miss: 0, combo: 0, best: 0, news, rev: reviews.length, st: {}};
+}
+function start(kind) {
+  SESS = build(kind);
+  if (!SESS.items.length) { SESS = null; renderHome(); return; }
+  show('play'); renderItem();
+}
+function setProgress() {
+  const p = SESS.pos / SESS.items.length * 100;
+  $('#fill').style.width = Math.max(4, p) + '%';
+  const c = $('#combo');
+  c.textContent = SESS.combo >= 2 ? '连击 ' + SESS.combo : '';
+  c.className = 'combo' + (SESS.combo >= 5 ? ' hot' : '');
+}
+function chLabel(t) { return `第 ${t.c + 1} 章 · ${CH[t.c].zh}`; }
+
+function options(t, dir) {
+  const same = shuffle(BY[t.c].filter(x => x.k !== t.k));
+  const other = shuffle(T.filter(x => x.c !== t.c));
+  const field = dir === 'e2z' ? 'zh' : 'en';
+  const out = [t], seen = new Set([t[field]]);
+  for (const x of same.concat(other)) { if (out.length >= 4) break; if (!seen.has(x[field])) { seen.add(x[field]); out.push(x); } }
+  return shuffle(out).map(x => x.k);
+}
+
+function renderItem() {
+  hideFb();
+  setProgress();
+  const it = SESS.items[SESS.pos];
+  const st = SESS.st;
+  const tag = it.re ? '<span class="tag re">错题加餐</span>' : it.rev ? '<span class="tag">复习</span>' : '';
+  let h = '';
+  if (it.k === 'card') {
+    const t = K.get(it.id);
+    introduce(t.k);
+    h = `<span class="tag">新词 ${it.n}/${it.of}</span><div class="q flash"><div class="big"><h2>${esc(t.en)}</h2>${sayBtn(t.k)}</div><p class="zh2">${esc(t.zh)}</p><p class="note">${esc(t.note)}</p><p class="chn">${esc(chLabel(t))}</p></div><div class="row" style="margin-top:18px"><button class="btn" style="flex:1" id="cardNext">记住了</button></div>`;
+    $('#stage').innerHTML = h;
+    if (S.voice) say(t.en);
+  } else if (it.k === 'mc') {
+    const t = K.get(it.id);
+    if (!st.opts) st.opts = options(t, it.dir);
+    const e2z = it.dir === 'e2z';
+    h = `${tag || '<span class="tag">选择</span>'}<div class="q"><p class="ask">${e2z ? '选出中文意思' : '选出英文术语'}</p><div class="big">${e2z ? `<h2>${esc(t.en)}</h2>${sayBtn(t.k)}` : `<h2 class="zh">${esc(t.zh)}</h2>`}</div></div><div class="opts">${st.opts.map((k, i) => { const x = K.get(k); return `<button class="opt" data-pick="${esc(k)}"><kbd>${i + 1}</kbd><span>${esc(e2z ? x.zh : x.en)}</span></button>`; }).join('')}</div>`;
+    $('#stage').innerHTML = h;
+  } else if (it.k === 'match') {
+    if (!st.L) { st.L = shuffle(it.ids); st.R = shuffle(it.ids); st.gone = []; st.sel = null; }
+    const b = (k, side) => { const x = K.get(k); return `<button class="opt${st.gone.includes(k) ? ' gone' : ''}" data-m="${side}" data-k="${esc(k)}"${st.gone.includes(k) ? ' disabled' : ''}>${esc(side === 'L' ? x.en : x.zh)}</button>`; };
+    h = `<span class="tag">配对</span><div class="q"><p class="ask">把英文和中文一对对点出来</p></div><div class="match"><div>${st.L.map(k => b(k, 'L')).join('')}</div><div>${st.R.map(k => b(k, 'R')).join('')}</div></div>`;
+    $('#stage').innerHTML = h;
+  } else if (it.k === 'spell') {
+    const t = K.get(it.id);
+    st.hints = st.hints || 0;
+    h = `${tag || '<span class="tag">拼写</span>'}<div class="q spell"><p class="ask">写出英文术语</p><div class="big"><h2 class="zh">${esc(t.zh)}</h2></div><p class="note">${esc(t.note)}</p><input id="sp" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" enterkeyhint="done" aria-label="英文术语"><p class="hint" id="hint">${esc(hintText(t.en, st.hints))}</p><p class="copy" id="copy" hidden></p><div class="row"><button class="btn alt" id="spHint">提示一个字母</button><button class="btn" id="spGo">检查</button></div></div>`;
+    $('#stage').innerHTML = h;
+    setTimeout(() => { const i = $('#sp'); if (i) i.focus({preventScroll: true}); }, 60);
+  }
+}
+
+function hintText(en, n) {
+  let shown = 0;
+  return [...en].map((ch, i, a) => {
+    if (!/[a-z0-9]/i.test(ch)) return ch;
+    if (i === 0 || !/[a-z0-9]/i.test(a[i - 1])) return ch;
+    shown++;
+    return shown <= n ? ch : '_';
+  }).join('');
+}
+const norm = s => s.toLowerCase().replace(/[’‘`]/g, "'").replace(/[^a-z0-9+']/g, '');
+function accepted(en) {
+  const set = new Set([norm(en)]);
+  const noPar = en.replace(/\s*\([^)]*\)\s*/g, ' ').trim();
+  if (noPar) set.add(norm(noPar));
+  for (const m of en.matchAll(/\(([^)]*)\)/g)) {
+    const inner = m[1].trim();
+    if (inner.length > 3 && !/^e\.g\./i.test(inner)) set.add(norm(inner));
+  }
+  return set;
+}
+
+function answer(ok, k) {
+  if (ok) { SESS.right++; SESS.combo++; SESS.best = Math.max(SESS.best, SESS.combo); sOk(); }
+  else { SESS.miss++; SESS.combo = 0; sNo(); if (k && !SESS.pend.includes(k)) SESS.pend.push(k); }
+  if (k) grade(k, ok);
+  setProgress();
+}
+function showFb(kind, head, body, small, label) {
+  const fb = $('#fb');
+  fb.className = 'fb show ' + kind;
+  $('#fbH').textContent = head;
+  $('#fbP').innerHTML = body;
+  $('#fbS').textContent = small || '';
+  $('#fbBtn').textContent = label || '继续';
+  setTimeout(() => $('#fbBtn').focus({preventScroll: true}), 30);
+}
+function hideFb() { $('#fb').className = 'fb'; }
+const termLine = t => `<b>${esc(t.en)}</b> · ${esc(t.zh)}`;
+
+function next() {
+  SESS.pos++; SESS.st = {};
+  if (SESS.pos >= SESS.items.length && SESS.pend.length) {
+    SESS.items.push(...shuffle(SESS.pend).map((k, i) => ({k: 'mc', id: k, dir: Math.random() < .5 ? 'e2z' : 'z2e', re: 1})));
+    SESS.pend = [];
+  }
+  if (SESS.pos >= SESS.items.length) finish();
+  else renderItem();
+}
+
+function finish() {
+  const td = today();
+  let fresh = 0;
+  for (const k of SESS.news) { const c = S.cards[k]; if (c && c.b === 0) { c.b = 1; c.d = addDays(td, 1); fresh++; } }
+  const log = S.log[td] || (S.log[td] = {n: 0, r: 0, done: false});
+  log.n += fresh; log.r += SESS.rev;
+  if (SESS.kind !== 'free') log.done = true;
+  save();
+  const total = SESS.right + SESS.miss, pct = total ? Math.round(SESS.right / total * 100) : 100;
+  const s = streak();
+  const titles = {day: '今天的神经元点亮了', extra: '又多亮了一片', free: '练完一轮'};
+  $('#done').innerHTML = `<svg id="doneN" viewBox="0 0 400 292" aria-hidden="true"></svg><h1>${titles[SESS.kind]}</h1><p class="msg">${SESS.news.length ? `新学 ${SESS.news.length} 个，` : ''}${SESS.rev ? `复习 ${SESS.rev} 个，` : ''}正确率 ${pct}%。明天会把今天的词再考一遍。</p><div class="stats"><div><b>${s}</b>连续天数</div><div><b>${pct}%</b>正确率</div><div><b>${SESS.best}</b>最高连击</div></div><div class="row"><button class="btn" data-go="home">回首页</button>${nextUnseen(1).length ? `<button class="btn alt" data-go="extra">再学 ${S.daily} 个</button>` : ''}</div>`;
+  const svg = $('#doneN');
+  drawNeuron(svg, {flash: SESS.news});
+  svg.classList.add('fire');
+  SESS = null;
+  show('done');
+  sWin();
+}
+
+/* ---------- 词库 ---------- */
+function renderLib() {
+  $('#libChips').innerHTML = [`<button class="${libChap < 0 ? 'on' : ''}" data-lc="-1">全部</button>`].concat(CH.map((ch, c) => `<button class="${libChap === c ? 'on' : ''}" data-lc="${c}">${c + 1} ${esc(ch.zh.split(/[、与]/)[0])}</button>`)).join('');
+  const q = $('#q').value.trim().toLowerCase();
+  const list = T.filter(t => (libChap < 0 || t.c === libChap) && (!q || t.en.toLowerCase().includes(q) || t.zh.includes(q)));
+  $('#words').innerHTML = list.length ? list.map(t => {
+    const c = S.cards[t.k], cls = !c || c.b === 0 ? '' : c.b >= MASTER ? 'm' : 'l';
+    return `<div class="w"><i class="${cls}"></i><div><b>${esc(t.en)}</b><span>${esc(t.zh)}</span><small>${esc(t.note)}</small></div>${sayBtn(t.k) || '<span></span>'}</div>`;
+  }).join('') : '<p style="color:var(--soft);padding:12px 0">没找到。</p>';
+}
+
+/* ---------- 事件 ---------- */
+document.addEventListener('click', e => {
+  const sb = e.target.closest('[data-say]');
+  if (sb) { say(K.get(sb.dataset.say).en); return; }
+  const go = e.target.closest('[data-go]');
+  if (go) { const g = go.dataset.go; if (g === 'home') { show('home'); renderHome(); } else start(g); return; }
+  if (view === 'home') {
+    const ch = e.target.closest('[data-ch]');
+    if (ch) { const c = +ch.dataset.ch; S.chap = S.chap === c ? -1 : c; save(); renderHome(); return; }
+    if (e.target.id === 'autoBtn') { S.chap = -1; save(); renderHome(); return; }
+    const v = e.target.closest('.seg button');
+    if (v) {
+      const seg = v.parentElement.id, i = +v.dataset.v;
+      if (seg === 'segDaily') S.daily = [5, 10, 15, 20][i];
+      if (seg === 'segSound') { S.mute = i === 1; if (!S.mute) sOk(); }
+      if (seg === 'segVoice') S.voice = i === 0;
+      save(); renderHome(); return;
+    }
+    if (e.target.closest('#toLib')) { show('lib'); renderLib(); return; }
+  }
+  if (view === 'lib') {
+    const lc = e.target.closest('[data-lc]');
+    if (lc) { libChap = +lc.dataset.lc; renderLib(); return; }
+    if (e.target.closest('#libBack')) { show('home'); renderHome(); return; }
+  }
+  if (view !== 'play' || !SESS) return;
+  if (e.target.closest('#quit')) { SESS = null; show('home'); renderHome(); return; }
+  if (e.target.closest('#fbBtn')) { next(); return; }
+  const it = SESS.items[SESS.pos], st = SESS.st;
+  if (e.target.id === 'cardNext') { next(); return; }
+  const pick = e.target.closest('[data-pick]');
+  if (pick && it.k === 'mc' && !st.done) {
+    st.done = true;
+    const t = K.get(it.id), ok = pick.dataset.pick === t.k;
+    document.querySelectorAll('[data-pick]').forEach(b => { b.disabled = true; if (b.dataset.pick === t.k) b.classList.add('ok'); });
+    if (!ok) pick.classList.add('no');
+    answer(ok, t.k);
+    showFb(ok ? 'ok' : 'no', ok ? '对了' : '记一下', termLine(t), t.note);
+    if (it.dir === 'e2z' && ok && S.voice) say(t.en);
+    return;
+  }
+  const mb = e.target.closest('[data-m]');
+  if (mb && it.k === 'match' && !mb.disabled) {
+    const side = mb.dataset.m, k = mb.dataset.k;
+    if (!st.sel || st.sel.side === side) {
+      document.querySelectorAll('[data-m]').forEach(b => b.classList.remove('sel'));
+      mb.classList.add('sel'); st.sel = {side, k}; return;
+    }
+    const other = document.querySelector(`[data-m="${st.sel.side}"][data-k="${CSS.escape(st.sel.k)}"]`);
+    if (st.sel.k === k) {
+      st.gone.push(k); st.sel = null;
+      for (const b of [mb, other]) { b.classList.remove('sel'); b.classList.add('gone'); b.disabled = true; }
+      answer(true, null);
+      if (st.gone.length === it.ids.length) showFb('ok', '配对完成', `${it.ids.length} 对全部连上了。`, '');
+    } else {
+      const lk = side === 'L' ? k : st.sel.k;
+      answer(false, null);
+      if (!SESS.pend.includes(lk)) SESS.pend.push(lk);
+      grade(lk, false);
+      for (const b of [mb, other]) { b.classList.remove('sel'); b.classList.remove('shake'); void b.offsetWidth; b.classList.add('shake'); }
+      st.sel = null;
+    }
+    return;
+  }
+  if (it.k === 'spell') {
+    const t = K.get(it.id);
+    if (e.target.id === 'spHint') {
+      st.hints = Math.min((st.hints || 0) + 1, t.en.replace(/[^a-z0-9]/gi, '').length);
+      $('#hint').textContent = hintText(t.en, st.hints);
+      $('#sp').focus({preventScroll: true});
+      return;
+    }
+    if (e.target.id === 'spGo') { checkSpell(); return; }
+  }
+});
+
+function checkSpell() {
+  const it = SESS.items[SESS.pos], st = SESS.st, t = K.get(it.id), inp = $('#sp');
+  if (!inp || st.done) return;
+  const v = norm(inp.value);
+  if (!v) { inp.focus(); return; }
+  const ok = accepted(t.en).has(v);
+  if (st.copy) {               // 答错后照着打一遍
+    if (ok) { st.done = true; showFb('ok', '这回对了', termLine(t), t.note); }
+    else { inp.classList.remove('shake'); void inp.offsetWidth; inp.classList.add('shake', 'no'); }
+    return;
+  }
+  if (ok) {
+    st.done = true;
+    answer(true, t.k);
+    if (S.voice) say(t.en);
+    showFb('ok', st.hints ? '对了（用了提示）' : '拼对了', termLine(t), t.note);
+  } else {
+    st.copy = true;
+    answer(false, t.k);
+    inp.value = ''; inp.classList.add('no');
+    const c = $('#copy'); c.hidden = false;
+    c.innerHTML = `正确写法是 <b>${esc(t.en)}</b>，照着打一遍再继续。`;
+    $('#hint').textContent = t.en;
+    $('#spHint').textContent = '跳过';
+    $('#spHint').id = 'spSkip';
+    inp.focus({preventScroll: true});
+  }
+}
+document.addEventListener('click', e => {
+  if (e.target.id === 'spSkip' && SESS) { SESS.st.done = true; next(); }
+});
+
+document.addEventListener('keydown', e => {
+  if (view !== 'play' || !SESS) return;
+  if ($('#fb').classList.contains('show') && e.key === 'Enter') { e.preventDefault(); next(); return; }
+  const it = SESS.items[SESS.pos];
+  if (it.k === 'spell' && e.key === 'Enter' && e.target.id === 'sp') { e.preventDefault(); checkSpell(); return; }
+  if (it.k === 'card' && e.key === 'Enter') { e.preventDefault(); next(); return; }
+  if (it.k === 'mc' && /^[1-4]$/.test(e.key)) { const b = document.querySelectorAll('[data-pick]')[+e.key - 1]; if (b) b.click(); }
+});
+$('#q').addEventListener('input', renderLib);
+
+/* ---------- 刷新后接着玩 ---------- */
+const hot = window.claude && window.claude.hot;
+if (hot && hot.snapshot) hot.snapshot(() => ({view, SESS: SESS ? JSON.parse(JSON.stringify(SESS)) : null}));
+function boot(d) {
+  renderHome();
+  if (d && d.SESS && d.SESS.items && d.SESS.items.length) {
+    SESS = d.SESS; SESS.st = {}; show('play'); renderItem();
+  } else show('home');
+  connect();
+}
+if (hot && hot.ready) hot.ready(boot); else boot(hot && hot.data || {});
+}
+</script>
+</body>
+</html>
